@@ -1,20 +1,20 @@
 {
   "version": 1,
   "owner": "Kaushik Das",
-  "updated": "2026-09-22",
+  "updated": "2026-10-17",
   "chunks": [
     {
       "id": "identity",
       "section": "about",
       "title": "Who Kaushik is",
-      "text": "Kaushik Das is an AI engineer based in London, UK. He designs and ships end-to-end intelligence: RAG over clinical documents, voice agents on LiveKit, MCP toolchains, and sustainability-aware ML experiments. He cares about reliability, latency budgets and human-centered UX. He has 6+ years of engineering experience and has shipped production AI on 3 platforms. He holds an MSc in Artificial Intelligence from the University of Aberdeen.",
+      "text": "Kaushik Das is an AI engineer based in London, UK, currently a Senior Consultant and AI Engineer at EY. His background spans electronics and computer vision in Kolkata and an MSc in Artificial Intelligence from the University of Aberdeen. He builds AI for decisions people have to act on: agents with clear limits, forecasts that show their uncertainty, and answers people can trace back to evidence. Across engineering and research, his aim is to give people clearer information, useful tools and the confidence to take the next step. He has 6+ years of engineering experience and has shipped production AI on 3 platforms.",
       "tags": ["who", "about", "bio", "summary", "introduction", "kaushik", "engineer", "london", "years", "experience"]
     },
     {
       "id": "focus",
       "section": "about",
       "title": "What he works on now",
-      "text": "Recent work spans multi-provider LLM orchestration, EEG-based Alzheimer's signal analysis, and computation-aware ML with sustainability metrics. His current focus is building production agentic AI: tool-calling LLM agents with deterministic safety boundaries, grounded analytics, and the forecasting models underneath them.",
+      "text": "His current engineering focus is building production agentic AI: tool-calling LLM agents with deterministic safety boundaries, grounded analytics and the forecasting models underneath them. Alongside that work, he explores healthcare AI and the balance between model performance, computing cost and emissions. His work includes multi-provider LLM orchestration, EEG-based Alzheimer's signal analysis and computation-aware ML with sustainability metrics.",
       "tags": ["focus", "current", "now", "working", "recent", "agentic", "orchestration", "sustainability"]
     },
     {
@@ -145,24 +145,31 @@
     },
     {
       "id": "proj-pixtral",
-      "section": "projects",
-      "title": "Project: Medical Chatbot (PIXTRAL)",
-      "text": "Built for the Mistral AI Hack UK in September 2024, where it was a finalist: PIXTRAL-12B with RAG on NHS datasets, session context, prompt chaining and safety fallback rules. Listed on Devpost.",
-      "tags": ["pixtral", "mistral", "chatbot", "medical", "nhs", "hackathon", "finalist", "rag", "safety"]
+      "section": "hackathons",
+      "title": "Project: Pixtralogist — Medical Chatbot (PIXTRAL)",
+      "text": "Pixtralogist was built for the Mistral AI Hack UK in London in October 2024, where it was a finalist: PIXTRAL-12B with RAG on NHS datasets, session context, prompt chaining and safety fallback rules. The official event took place on October 5–6, 2024. Project submission: https://devpost.com/software/pixtralogist. Repository: https://github.com/Kaushik0621/pixtralogist. The Hackathons section includes the supplied stage photograph, two original Devpost prototype screenshots and direct submission and repository links.",
+      "tags": ["pixtral", "pixtralogist", "mistral", "chatbot", "medical", "nhs", "hackathon", "finalist", "rag", "safety", "devpost", "github"]
+    },
+    {
+      "id": "proj-llama-care",
+      "section": "hackathons",
+      "title": "Project: Llama Care — Meta Llama Impact Hackathon",
+      "text": "Llama Care, also called GP Llama Receptionist, was built for the Meta Llama Impact Hackathon in London in November 2024. It is a chat and voice triage prototype for GP reception, with red, amber and green priorities and an admin view for reviewing cases. It uses Groq's Llama 3.2 Vision and Llama 3.1 models, Python, Flask and RAG. Repository and original screenshots: https://github.com/Kaushik0621/Llama_Hackathon. Demo video: https://www.youtube.com/watch?v=mbcKFoVQ0EI. Photographs of Kaushik at the event and sponsor backdrop are from his Instagram post: https://www.instagram.com/p/DCzRPfWNxDH/.",
+      "tags": ["llama care", "llama", "meta", "gp", "receptionist", "triage", "voice", "groq", "hackathon", "demo", "github"]
     },
     {
       "id": "proj-skin",
-      "section": "projects",
-      "title": "Project: Privacy-Centric Skin Classifier",
-      "text": "Built for the META Hackathon in October 2024: encrypted inference via zero-knowledge proofs and multi-party computation, with IPFS for tamper-proof storage, producing certifiable outputs without exposing raw patient data.",
-      "tags": ["privacy", "zkp", "mpc", "ipfs", "skin", "meta", "hackathon", "encrypted inference"]
+      "section": "hackathons",
+      "title": "Project: House Your Skin — Privacy-Centric Skin Classifier",
+      "text": "House Your Skin was built for the Nillion Crypto Hackathon in October 2024, as identified in its repository README. It is a privacy-preserving image-classification prototype with encrypted inference via zero-knowledge proofs and multi-party computation, IPFS for tamper-proof storage and attestations for results. Repository and original screenshots: https://github.com/Kaushik0621/nillion_crypto_hackathon.",
+      "tags": ["house your skin", "nillion", "privacy", "zkp", "mpc", "ipfs", "skin", "hackathon", "encrypted inference", "github"]
     },
     {
       "id": "hackathons",
       "section": "hackathons",
       "title": "Hackathons",
-      "text": "Mistral AI Hack UK, London, September 2024: finalist among 200+ teams with a medical chatbot using PIXTRAL-12B and RAG grounded on NHS datasets, with session memory, safety fallback rules and automated prompt chaining. META Hackathon, online, October 2024: encrypted inference using ZKP and MPC with IPFS tamper-proof storage for privacy-preserving skin disease classification. Brave x Nebius x Cerebral Valley, London, 2022: early exploration of RAG-based chat, building a working demo of multi-step prompt chaining with retrieval grounding using Brave search and open-source LLMs.",
-      "tags": ["hackathon", "hackathons", "mistral", "meta", "brave", "nebius", "cerebral valley", "finalist", "competition"]
+      "text": "Mistral AI Hack UK, London, October 2024: finalist with Pixtralogist, a medical AI prototype using PIXTRAL-12B. Devpost: https://devpost.com/software/pixtralogist. Meta Llama Impact Hackathon, London, November 2024: Llama Care, a chat and voice triage prototype for GP reception; repository https://github.com/Kaushik0621/Llama_Hackathon and demo https://www.youtube.com/watch?v=mbcKFoVQ0EI. Nillion Crypto Hackathon, October 2024: House Your Skin, a privacy-preserving image-classification prototype; repository https://github.com/Kaushik0621/nillion_crypto_hackathon. The Hackathons section presents actual Mistral and Meta event photographs, original prototype screenshots, demo and repository links. Each project has one entry here, with an interactive collage and inline exploration; Selected work contains the other six distinct projects.",
+      "tags": ["hackathon", "hackathons", "mistral", "meta", "llama care", "nillion", "house your skin", "pixtralogist", "finalist", "competition", "photos", "demo"]
     },
     {
       "id": "research",

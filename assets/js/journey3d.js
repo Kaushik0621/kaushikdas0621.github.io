@@ -1,7 +1,7 @@
 /* The background globe follows the roles and degrees as the reader scrolls.
    Hovering or opening a role provides a temporary close view. Three.js is
    optional: the original SVG atlas and all city portraits remain available
-   when WebGL or its CDN cannot load. */
+   when WebGL cannot start. Rendering and coastlines use local assets. */
 (function () {
   "use strict";
 
@@ -11,6 +11,7 @@
     document.querySelectorAll(".exp-item[data-place], .card[data-place]")
   );
   if (!atlas || !mount || !placeEls.length) return;
+  var rendererReady = false;
 
   function hasWebGL() {
     try {
@@ -25,12 +26,11 @@
   }
   if (!hasWebGL()) return; // the 2D map underneath is already showing; nothing to undo
 
-  import("three")
+  import("../vendor/three/three.module.min.js")
     .then(function (THREE) {
       try {
         init(THREE);
-        atlas.classList.add("atlas3d-active"); // only now does the 2D map hide
-        if (window.JourneyScroll) window.JourneyScroll.refresh();
+        rendererReady = true;
       } catch (e) {
         console.warn("[journey3d] staying on the 2D map:", e);
       }
@@ -114,8 +114,8 @@
 
     // ---------- real coastlines ----------
     // world-atlas's pre-merged "land" object (one MultiPolygon, no
-    // internal country borders) from the same CDN Three.js is already
-    // loading from. TopoJSON decoded by hand below rather than pulling
+    // internal country borders), served with the page. TopoJSON decoded
+    // by hand below rather than pulling
     // in topojson-client as a second dependency: arcs are delta-encoded
     // point sequences, and a polygon ring is a sequence of arc indices,
     // negative meaning "use that arc reversed". Each ring is
@@ -125,7 +125,7 @@
     // the extra complexity of proper arc deduplication for a background
     // visual rather than a precise map.
     var journey3dLand = null; // filled in once (if) the fetch below resolves
-    fetch("https://cdn.jsdelivr.net/npm/world-atlas@2/land-110m.json")
+    fetch(new URL("../vendor/world-atlas/land-110m.json", import.meta.url))
       .then(function (r) {
         if (!r.ok) throw new Error("world-atlas fetch failed: " + r.status);
         return r.json();
@@ -178,10 +178,16 @@
         });
         group.add(landGroup);
         journey3dLand = { group: landGroup, mat: landMat };
-        if (reduced) renderer.render(scene, camera);
+        // The SVG stays visible until a complete globe has actually painted.
+        // A missing coastline file must not leave only dots on an empty canvas.
+        if (rendererReady) {
+          renderer.render(scene, camera);
+          atlas.classList.add("atlas3d-active");
+          if (window.JourneyScroll) window.JourneyScroll.refresh();
+        }
       })
       .catch(function (e) {
-        console.warn("[journey3d] continents didn't load, globe stays wireframe-only:", e);
+        console.warn("[journey3d] coastlines didn't load, staying on the 2D map:", e);
       });
 
     // ---------- cities ----------

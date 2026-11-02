@@ -634,41 +634,6 @@ footer p { font-size: 12.5px; color: var(--text-3); }
 .topbar { display: none; }
 
 /* ============================================================
-   Profile photo pop
-   Reuses .modal/.modal-backdrop's fixed-overlay mechanics from the
-   certificate viewer just below — same backdrop blur, same open/close
-   plumbing — but its own simple dialog, since a photo on its own needs
-   none of that viewer's rail of facts. The entrance reuses paperIn
-   (defined with the certificate viewer) rather than a second copy of
-   the same keyframes.
-   ============================================================ */
-.avatar-dialog {
-  position: relative; z-index: 1; opacity: 0;
-  display: flex; align-items: center; justify-content: center;
-  width: min(420px, 92vw);
-}
-.avatar-pop {
-  position: relative; width: 100%; aspect-ratio: 1;
-  border-radius: var(--r-xl); overflow: hidden;
-  border: 1px solid var(--border); box-shadow: var(--shadow-3);
-  background: var(--surface);
-  /* --tilt-x/--tilt-y tracked live across the whole dialog while this is
-     open (main.js) — "sensitive to mouse movement" carried past the
-     entrance rather than stopping once the pop finishes. A running CSS
-     animation always wins over this transform for as long as it's
-     playing, so the two never fight: paperIn finishes, then tracking
-     picks up cleanly from a flat, settled photo. */
-  transform: perspective(1000px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
-  transition: transform .2s ease;
-}
-.avatar-pop img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.modal.open .avatar-pop { animation: paperIn .85s cubic-bezier(.19,.9,.24,1) backwards; }
-@media (prefers-reduced-motion: reduce) {
-  .modal.open .avatar-pop { animation: none; }
-  .avatar-pop { transition: none; }
-}
-
-/* ============================================================
    Certificate viewer
    A scan on its own is just a photo of a page. The rail beside it carries
    what the document certifies — degree, awarding body, date, result — so the
@@ -1029,14 +994,16 @@ footer p { font-size: 12.5px; color: var(--text-3); }
      coastlines and routes. The cards remain outside this masked layer. */
   -webkit-mask-image:
     linear-gradient(to bottom, transparent 0,
-      #000 min(64px, var(--journey-fade-start, 100vh)),
+      transparent var(--journey-reveal-top, 0px),
+      #000 calc(var(--journey-reveal-top, 0px) + 64px),
       #000 var(--journey-fade-start, 100vh),
       transparent var(--journey-fade-end, 140vh)),
     linear-gradient(to right, transparent 0, #000 7%,
       #000 calc(100% - 96px), transparent 100%);
   mask-image:
     linear-gradient(to bottom, transparent 0,
-      #000 min(64px, var(--journey-fade-start, 100vh)),
+      transparent var(--journey-reveal-top, 0px),
+      #000 calc(var(--journey-reveal-top, 0px) + 64px),
       #000 var(--journey-fade-start, 100vh),
       transparent var(--journey-fade-end, 140vh)),
     linear-gradient(to right, transparent 0, #000 7%,
@@ -1095,7 +1062,7 @@ footer p { font-size: 12.5px; color: var(--text-3); }
    wash the page scrolls under, not a thing to click on) and that value
    inherits all the way down; the drag-to-rotate interaction needs this
    one element to opt back in once it's actually the thing on screen. */
-.atlas.atlas3d-active .atlas3d-canvas { opacity: 1; pointer-events: auto; }
+.atlas.atlas3d-active .atlas3d-canvas { opacity: 1; pointer-events: var(--globe-pointer-events, none); }
 .atlas.atlas3d-active .atlas-svg { opacity: 0; }
 @media (prefers-reduced-motion: reduce) { .atlas3d-canvas { transition: none; } }
 

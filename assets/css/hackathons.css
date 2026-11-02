@@ -1,0 +1,83 @@
+/* Compact event overview; photos and project details open together on click. */
+.hack-collection { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; min-width: 0; }
+.hack-chapter { display: flex; flex-direction: column; min-width: 0; border-top: 1px solid var(--border); }
+.hack-overview { display: flex; flex: 1; padding: 22px 0 18px; }
+.hack-copy { min-width: 0; flex: 1; }
+.hack-meta { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 10px; margin: 0; color: var(--text-3); font: 9px/1.7 var(--mono); }
+.hack-number { color: var(--link); }
+.hack-date { margin-left: auto; }
+.hack-copy h3 { margin-top: 14px; font: 450 26px/1.2 var(--font-display); letter-spacing: -.035em; }
+.hack-result { color: var(--link); white-space: nowrap; }
+.hack-project { margin-top: 10px; color: var(--link); font: 500 12px/1.5 var(--font); }
+.hack-intro { max-width: 51ch; margin-top: 12px; color: var(--text-2); font: 13px/1.75 var(--font); }
+.hack-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin-top: 14px; }
+.hack-actions a { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; color: var(--link); font: 500 11px/1.5 var(--font); }
+.hack-actions a:hover, .hack-original:hover { text-decoration: underline; text-underline-offset: 5px; }
+.hack-actions .hack-explore { gap: 20px; border-bottom: 1px solid var(--accent-line); color: var(--text); }
+.hack-chapter a:focus-visible, .hack-modal :is(a, button):focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.hack-modal { width: min(1050px, calc(100% - 48px)); max-width: none; max-height: calc(100dvh - 48px); margin: auto; padding: 0; overflow: auto; overscroll-behavior: contain; border: 1px solid var(--border); border-radius: 12px; background: var(--bg); color: var(--text); box-shadow: 0 28px 100px -40px rgb(0 0 0 / .5); }
+.hack-modal::backdrop { background: color-mix(in srgb, var(--bg) 67%, #000 33%); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.hack-modal[open] { animation: hack-dialog-arrive .3s cubic-bezier(.2,.75,.2,1); }
+.hack-dialog-header { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 14px 24px; border-bottom: 1px solid var(--border); background: var(--bg); }
+.hack-dialog-header p { color: var(--text-3); font: 10px/1.6 var(--mono); }
+.hack-dialog-close { display: grid; place-items: center; flex-shrink: 0; width: 40px; height: 40px; border: 1px solid var(--border); border-radius: 50%; background: none; color: var(--text); cursor: pointer; }
+.hack-dialog-close svg { width: 17px; height: 17px; }
+.hack-dialog-close:hover { border-color: var(--accent); color: var(--link); }
+.hack-dialog-layout { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
+.hack-gallery { min-width: 0; padding: 26px; background: color-mix(in srgb, var(--surface-2) 50%, transparent); }
+.hack-view { min-width: 0; margin: 0; }
+.hack-image-stage { position: relative; display: grid; place-items: center; width: 100%; height: clamp(240px, 29vw, 365px); overflow: hidden; background: var(--surface-2); border: 1px solid var(--border); border-radius: 3px; }
+.hack-image-stage img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.hack-image-stage img:not([src]) { visibility: hidden; }
+.hack-image-stage[aria-busy="true"]::after, .hack-image-stage[data-load-error]::after { content: 'Loading image…'; position: absolute; bottom: 12px; right: 12px; padding: 6px 9px; background: var(--bg); color: var(--text-3); font: 10px/1.5 var(--mono); }
+.hack-image-stage[data-load-error]::after { content: 'Image unavailable'; }
+.hack-view figcaption { display: flex; justify-content: space-between; align-items: center; gap: 14px; min-height: 64px; color: var(--text-3); font: 10px/1.65 var(--mono); }
+.hack-view figcaption a { display: grid; place-items: center; flex-shrink: 0; width: 40px; height: 40px; color: var(--link); font-size: 20px; }
+.hack-gallery-nav { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border); padding-top: 10px; }
+.hack-gallery-nav button { width: 40px; height: 40px; border: 1px solid var(--border); border-radius: 50%; background: none; color: var(--link); font-size: 18px; cursor: pointer; }
+.hack-gallery-nav span { color: var(--text-3); font: 10px/1.6 var(--mono); }
+.hack-thumbnails { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+.hack-thumbnails button { min-width: 0; padding: 0 0 6px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--text-3); text-align: left; cursor: pointer; }
+.hack-thumbnails img { display: block; width: 100%; height: 52px; object-fit: cover; border: 1px solid var(--border); border-radius: 2px; opacity: .65; }
+.hack-thumbnails span { display: block; margin-top: 6px; font: 9px/1.5 var(--font); }
+.hack-thumbnails button[aria-pressed="true"] { border-color: var(--accent); color: var(--link); }
+.hack-thumbnails button:is([aria-pressed="true"], :hover) img { opacity: 1; }
+.hack-dialog-copy { min-width: 0; padding: 32px 32px 28px; }
+.hack-dialog-kicker { color: var(--link); font: 10px/1.6 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.hack-dialog-copy h2 { margin-top: 14px; font: 450 clamp(27px, 2.6vw, 36px)/1.12 var(--font-display); letter-spacing: -.035em; }
+.hack-dialog-project { margin-top: 12px; color: var(--link); font: 500 15px/1.5 var(--font); }
+#hack-dialog-summary { margin-top: 18px; color: var(--text-2); font: 13px/1.8 var(--font); }
+.hack-dialog-context { margin-top: 24px; padding-top: 22px; border-top: 1px solid var(--border); }
+.hack-dialog-context h3 { font: 500 17px/1.5 var(--font); letter-spacing: -.025em; }
+.hack-dialog-context p { margin-top: 10px; color: var(--text-2); font: 12px/1.85 var(--font); }
+.hack-dialog-links { display: flex; flex-wrap: wrap; gap: 0 18px; margin-top: 20px; }
+.hack-dialog-links a, .hack-original { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--link); font: 11px/1.6 var(--font); }
+.hack-original { margin-top: 4px; color: var(--text-3); }
+@keyframes hack-dialog-arrive { from { opacity: 0; transform: translateY(16px) scale(.985); } to { opacity: 1; transform: none; } }
+@media (max-width: 1199px) { .hack-collection { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; } }
+@media (max-width: 760px) {
+  .hack-collection { grid-template-columns: minmax(0, 1fr); }
+  .hack-overview { padding: 20px 0; }
+  .hack-actions a { min-height: 44px; }
+  .hack-modal { width: calc(100% - 24px); max-height: calc(100dvh - 24px); }
+  .hack-dialog-header { padding: 10px 16px; gap: 10px; }
+  .hack-dialog-header p { font-size: 9px; }
+  .hack-dialog-close { width: 44px; height: 44px; }
+  .hack-dialog-layout { display: flex; flex-direction: column; }
+  .hack-dialog-copy { display: contents; }
+  .hack-dialog-kicker { order: 1; margin: 22px 20px 0; }
+  .hack-dialog-copy h2 { order: 2; font-size: 28px; margin: 8px 20px 0; }
+  .hack-dialog-project { order: 3; margin: 8px 20px 0; }
+  #hack-dialog-summary { order: 4; margin: 12px 20px 20px; }
+  .hack-gallery { order: 5; padding: 20px; }
+  .hack-dialog-context { order: 6; margin: 22px 20px 0; padding-top: 0; border: 0; }
+  .hack-dialog-links { order: 7; margin: 16px 20px 0; }
+  .hack-dialog-copy > .hack-original { order: 8; margin: 0 20px 22px; }
+  .hack-image-stage { height: clamp(210px, 64vw, 350px); }
+  .hack-thumbnails { gap: 8px; }
+  .hack-thumbnails span { font-size: 8px; }
+}
+@media (max-width: 380px) { .hack-date { flex-basis: 100%; margin-left: 21px; } }
+@media (prefers-reduced-motion: reduce) {
+  .hack-modal[open] { animation: none; }
+}

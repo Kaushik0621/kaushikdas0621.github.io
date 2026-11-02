@@ -57,6 +57,9 @@
     }
     journey.style.setProperty("--journey-progress", state.overall);
     journey.style.setProperty("--journey-presence", presence);
+    // Opacity alone does not remove a canvas from hit testing. Keep the
+    // viewport-pinned globe from intercepting the hero photo while hidden.
+    journey.style.setProperty("--globe-pointer-events", inside && presence > 0.01 ? "auto" : "none");
     document.dispatchEvent(new CustomEvent("journey:scroll", { detail: state }));
   }
   function queue() { if (!pending) pending = requestAnimationFrame(update); }

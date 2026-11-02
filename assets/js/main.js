@@ -119,6 +119,11 @@
       M.inView(el, function () {
         if (seen) return;             // inView re-fires on every re-entry
         seen = true;
+        // Work entries arrive as part of the page, without a card-like jump.
+        if (el.matches("#projects .card, #hackathons .hack-chapter")) {
+          M.animate(el, { opacity: [0, 1] }, { duration: .65, easing: [.22, 1, .36, 1] });
+          return;
+        }
         M.animate(
           el,
           {
@@ -160,15 +165,12 @@
     each(sections, function (s) { obs.observe(s); });
   }
 
-  /* ---------- 5. Cursor spotlight + 3D tilt on cards ----------
-     Same pointer, same elements the spotlight already tracked — the tilt
-     just reads the same position as a lean toward the cursor instead of
-     a glow under it. Degrees stay small (a card is a document, not a
-     dial) and reset to flat on leave; without that reset a card would
-     sit frozen at whatever angle the pointer last left it at. */
-  if (!reduced && window.matchMedia("(hover: hover)").matches) {
+  /* ---------- 5. Pointer response on explicitly marked portraits ----------
+     Work and hackathon entries use CSS colour changes, without pointer tracking. */
+  if (!reduced && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
     each(document.querySelectorAll("[data-tilt]"), function (card) {
       card.addEventListener("pointermove", function (e) {
+        if (e.pointerType === "touch") return;
         var r = card.getBoundingClientRect();
         var mx = e.clientX - r.left, my = e.clientY - r.top;
         card.style.setProperty("--mx", mx + "px");
@@ -176,7 +178,7 @@
         var px = mx / r.width - 0.5, py = my / r.height - 0.5;
         card.style.setProperty("--tilt-x", (py * -5).toFixed(2) + "deg");
         card.style.setProperty("--tilt-y", (px * 6.5).toFixed(2) + "deg");
-      });
+      }, { passive: true });
       card.addEventListener("pointerleave", function () {
         card.style.setProperty("--tilt-x", "0deg");
         card.style.setProperty("--tilt-y", "0deg");
@@ -510,84 +512,6 @@
     });
   }
 
-  /* ---------- 7b. Profile photo pop ----------
-     Reuses the certificate viewer's .modal/.modal-backdrop mechanics
-     just above (same fixed overlay, same blur) and its paperIn entrance
-     (main.css), but its own open/close — a photo needs none of that
-     viewer's rail-of-facts or image-loading state. */
-  var avModal = document.getElementById("avatar-modal");
-  if (avModal) {
-    var avDialog = avModal.querySelector(".avatar-dialog");
-    var avBackdrop = avModal.querySelector(".modal-backdrop");
-    var avPop = avModal.querySelector(".avatar-pop");
-    var avCloseBtn = avModal.querySelector(".modal-close");
-    var avTrigger = document.querySelector(".rail-avatar");
-    var avLastFocus = null;
-
-    function avOpen() {
-      avLastFocus = document.activeElement;
-      avModal.classList.add("open");
-      avModal.setAttribute("aria-hidden", "false");
-      document.body.style.overflow = "hidden";
-      if (animated) {
-        M.animate(avBackdrop, { opacity: [0, 1] }, { duration: .24 });
-        M.animate(avDialog, { opacity: [0, 1] }, { duration: .24 });
-      } else {
-        avBackdrop.style.opacity = "1";
-        avDialog.style.opacity = "1";
-      }
-      avCloseBtn.focus();
-    }
-    function avClose() {
-      function done() {
-        avModal.classList.remove("open");
-        avModal.setAttribute("aria-hidden", "true");
-        document.body.style.overflow = "";
-        avPop.style.removeProperty("--tilt-x");
-        avPop.style.removeProperty("--tilt-y");
-        if (avLastFocus) avLastFocus.focus();
-      }
-      if (animated) {
-        M.animate(avBackdrop, { opacity: 0 }, { duration: .16 });
-        M.animate(avDialog, { opacity: 0 }, { duration: .16 }).finished.then(done);
-      } else { done(); }
-    }
-
-    if (avTrigger) {
-      avTrigger.addEventListener("click", avOpen);
-      avTrigger.addEventListener("keydown", function (e) {
-        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); avOpen(); }
-      });
-    }
-    avCloseBtn.addEventListener("click", avClose);
-    avBackdrop.addEventListener("click", avClose);
-    document.addEventListener("keydown", function (e) {
-      if (!avModal.classList.contains("open")) return;
-      if (e.key === "Escape") avClose();
-      // the close button is the only focusable element in here — Tab
-      // just keeps handing focus straight back to it
-      if (e.key === "Tab") { e.preventDefault(); avCloseBtn.focus(); }
-    });
-
-    // "Sensitive to mouse movement": the photo leans toward the cursor
-    // anywhere across the dialog, not only while directly over the
-    // image — same --tilt-x/--tilt-y language the cards already use,
-    // just reacting to a wider area since there's nothing else in here
-    // to point at. Clamped, because the dialog is far bigger than the
-    // photo itself and an unclamped ratio would over-rotate wildly
-    // whenever the cursor drifts out toward the backdrop.
-    if (!reduced && window.matchMedia("(hover: hover)").matches) {
-      avModal.addEventListener("pointermove", function (e) {
-        if (!avModal.classList.contains("open")) return;
-        var r = avPop.getBoundingClientRect();
-        var px = Math.max(-1, Math.min(1, (e.clientX - r.left) / r.width - 0.5));
-        var py = Math.max(-1, Math.min(1, (e.clientY - r.top) / r.height - 0.5));
-        avPop.style.setProperty("--tilt-x", (py * -9).toFixed(2) + "deg");
-        avPop.style.setProperty("--tilt-y", (px * 11).toFixed(2) + "deg");
-      });
-    }
-  }
-
   /* ---------- 10. Stat counters ---------- */
   if (animated) {
     each(document.querySelectorAll(".stat-value"), function (el) {
@@ -633,7 +557,16 @@
     function blendJourney() {
       blendFrame = 0;
       if (!journey || !atlasInner) return;
-      var end = Math.max(0, journey.getBoundingClientRect().bottom - atlasInner.getBoundingClientRect().top - 12);
+      // The zero-height sticky atlas has not pinned yet when the first role
+      // enters. Cancel that initial offset so the globe's focal point stays
+      // in the same viewport frame, including a hover near the section edge.
+      var pinnedTop = parseFloat(getComputedStyle(route).top) || 0;
+      var beforePin = Math.max(0, route.getBoundingClientRect().top - pinnedTop);
+      atlasInner.style.transform = 'translateY(' + -beforePin + 'px)';
+      var journeyRect = journey.getBoundingClientRect();
+      var innerTop = atlasInner.getBoundingClientRect().top;
+      route.style.setProperty('--journey-reveal-top', Math.max(0, journeyRect.top - innerTop - 240) + 'px');
+      var end = Math.max(0, journeyRect.bottom - innerTop - 12);
       var fade = Math.min(280, window.innerHeight * 0.35);
       route.style.setProperty("--journey-fade-start", Math.max(0, end - fade) + "px");
       route.style.setProperty("--journey-fade-end", end + "px");
@@ -731,12 +664,24 @@
       var top = viewTop + 18;
       var bottom = viewBottom - 96; // The chat launcher has a permanent clear area.
       var available = Math.max(80, bottom - top);
-      var artHeight = Math.min(tip.offsetWidth * 180 / 260, available * 0.46);
+      // Leave the geographic locator exposed above the architectural drawing.
+      // Both frames stay fixed through role hovers; only their contents change.
+      var globeMount = route.querySelector('.atlas3d-canvas');
+      // Read the intended CSS frame, not a rect from the previous scroll RAF:
+      // blendJourney and the role observer can run in either order.
+      var globeY = globeMount && globeMount.offsetHeight ?
+        (parseFloat(getComputedStyle(route).top) || viewTop) +
+        (parseFloat(getComputedStyle(globeMount).top) || 0) + globeMount.offsetHeight / 2 :
+        viewTop + (viewBottom - viewTop) * .32;
+      var locatorGap = Math.min(48, Math.max(22, available * .12));
+      var sceneTop = Math.max(top, globeY + locatorGap);
+      var artHeight = Math.max(28, Math.min(tip.offsetWidth * 180 / 260,
+        available * .46, bottom - sceneTop - 64));
       tip.style.setProperty("--city-scene-height", artHeight + "px");
       tip.style.setProperty("--city-scene-max-height", artHeight + "px");
       tip.classList.toggle("is-compact", available < 220);
       var height = tip.offsetHeight;
-      var center = Math.max(top + height / 2, Math.min(bottom - height / 2, top + available * 0.5));
+      var center = Math.max(top + height / 2, Math.min(bottom - height / 2, sceneTop + height / 2));
       var half = tip.offsetWidth / 2;
       var x = Math.max(viewLeft + half + 18, Math.min(rect.right - w / 2, viewRight - half - 18));
       tip.style.left = x + "px";
@@ -745,7 +690,7 @@
       function ease(value) { value = Math.max(0, Math.min(1, value)); return value * value * (3 - 2 * value); }
       var nextSection = journey.nextElementSibling;
       var end = nextSection ? nextSection.getBoundingClientRect().top - 24 : rect.bottom;
-      var presence = Math.min(ease((center - height / 2 - rect.top) / 140), ease((end - center - height / 2) / 80));
+      var presence = Math.min(ease((center - height / 2 - rect.top + 160) / 140), ease((end - center - height / 2) / 80));
       tip.style.setProperty("--scene-presence", presence);
 
       // The SVG fallback uses the same stationary landing point as WebGL.
@@ -754,7 +699,6 @@
         var scale = mapRect.width / VB_W;
         var p = PIN[tip.getAttribute("data-place")];
         if (scale && p) {
-          var globeY = route.getBoundingClientRect().top + (viewBottom - viewTop) * 0.32;
           zoom.style.transform = "translate(" + ((x - mapRect.left) / scale - p[0] * K) + "px," + ((globeY - mapRect.top) / scale - p[1] * K) + "px) scale(" + K + ")";
         }
       }

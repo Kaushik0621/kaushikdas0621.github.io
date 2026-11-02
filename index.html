@@ -14,10 +14,12 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650&family=JetBrains+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,650&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650&family=JetBrains+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,650&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/main.css" />
   <link rel="stylesheet" href="assets/css/chat.css" />
-  <link rel="stylesheet" href="assets/css/editorial.css" />
+  <link rel="stylesheet" href="assets/css/editorial.css?v=20261018-work-motion" />
+  <link rel="stylesheet" href="assets/css/hackathons.css?v=20261018-work-motion" />
+  <link rel="stylesheet" href="assets/css/profile.css" />
 
   <script>
     (function () {
@@ -65,7 +67,10 @@
           <h1 class="rail-name" id="name" data-enter>Kaushik Das</h1>
           <p class="hero-statement" data-enter>I turn LLMs into systems<br class="hero-break"> people can trust.</p>
           <p class="rail-bio" data-enter>Agents with deterministic safety boundaries, retrieval that is grounded, and models that are measured before they ship.</p>
-          <div class="status" data-enter><span class="dot" aria-hidden="true"></span>Senior Consultant – AI Engineer at EY</div>
+          <div class="status" data-enter>
+            <span class="dot" aria-hidden="true"></span>
+            <span class="status-role">Senior Consultant – AI Engineer <span class="status-employer">at <span class="status-company"><svg class="status-swoosh" viewBox="0 0 68.67 24.83" preserveAspectRatio="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path fill="#ffe600" d="M68.67 12.81V0L0 24.83z"/></svg>EY</span></span></span>
+          </div>
           <div class="hero-actions rail-cta" data-enter>
             <a href="resume/Kaushik_Das_Resume.pdf" target="_blank" rel="noopener" class="btn btn-primary">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
@@ -76,7 +81,10 @@
         </div>
         <div class="hero-portrait" data-enter>
           <div class="portrait-orbit" aria-hidden="true"></div>
-          <img src="assets/img/avatar.png" alt="Kaushik Das" class="rail-avatar" data-tilt role="button" tabindex="0" aria-haspopup="dialog" aria-label="Open Kaushik Das's photo">
+          <button class="portrait-trigger" type="button" aria-haspopup="dialog" aria-controls="avatar-modal" aria-label="Get to know Kaushik Das">
+            <img src="assets/img/avatar.png" alt="Kaushik Das" class="rail-avatar" data-tilt>
+            <span class="portrait-invitation">A closer look <span aria-hidden="true">↗</span></span>
+          </button>
           <p class="portrait-caption"><span>Based in London, UK</span><span aria-hidden="true">51.51° N / 0.13° W</span></p>
         </div>
         <div class="hero-foot">
@@ -104,14 +112,15 @@
         <div class="sec-head" data-reveal><h2 id="about-heading">A little about me</h2><span class="rule"></span></div>
         <div class="about-copy">
         <p class="lede" data-reveal>
-          I design and ship end‑to‑end intelligence: RAG over clinical docs, voice agents on LiveKit, MCP toolchains,
-          and sustainability‑aware ML experiments. I care about reliability, latency budgets, and human‑centered UX.
+          I build AI for decisions people have to act on. That means agents with clear limits, forecasts that
+          show their uncertainty, and answers people can trace back to evidence. Across engineering and research,
+          my aim is to give people clearer information, useful tools and the confidence to take the next step.
         </p>
         <p class="lede" data-reveal>
-          Recent work spans multi-provider LLM orchestration, EEG-based Alzheimer’s signal analysis, and
-          computation-aware ML with sustainability metrics. I’m open to collaborating on research that aligns with
-          applied LLMs, retrieval, or healthcare decision support — especially projects that value evals,
-          transparency, and real-world impact.
+          My background spans electronics and computer vision in Kolkata, an MSc in AI at Aberdeen, and now
+          production AI in London, where I’m a Senior Consultant at EY. Alongside that work, I explore healthcare
+          AI and the balance between model performance, computing cost and emissions. I’m keen to collaborate
+          where careful research can become something people use.
         </p>
 
 
@@ -136,9 +145,9 @@
              needs real layout size for the tooltip-positioning math in
              main.js to keep working) so every bit of that proven hover/
              label/mobile-fallback behaviour keeps functioning exactly as
-             before; only what's actually painted has changed. If WebGL
-             or Three.js isn't available, the canvas never mounts and the
-             2D map underneath simply becomes visible again. -->
+             before; only what's actually painted has changed. The renderer
+             and coastlines load locally. The SVG remains visible until a
+             complete globe paints, and also provides the WebGL fallback. -->
         <div id="journey3d-canvas" class="atlas3d-canvas" aria-hidden="true"></div>
         <svg class="atlas-svg" viewBox="0 0 1220 1202" preserveAspectRatio="xMidYMin meet" role="img"
              aria-label="Map tracing a route from Kolkata to Aberdeen to Glasgow to London">
@@ -324,7 +333,7 @@
             </div>
             <p>GPA 15.6/22 · Scottish Government Postgraduate Scholarship recipient.</p>
             <div class="tags"><span class="tag">Machine Learning</span><span class="tag">Deep Learning</span><span class="tag">NLP</span><span class="tag">Computer Vision</span></div>
-            <div class="card-links"><button class="tlink certificate-open" type="button">View certificate <span aria-hidden="true">↗</span></button></div>
+            <div class="card-links"><button class="tlink certificate-open" type="button">View certificate <span aria-hidden="true">↗</span></button><a class="tlink" href="https://www.instagram.com/p/C9mjHh1tW0j/?img_index=1" target="_blank" rel="noopener">Graduation <span aria-hidden="true">↗</span></a></div>
                       <div class="edu-facts"><span class="ef-cap">Rankings</span><div class="ef-grid"><div class="ef"><b>208<sup>th</sup></b><span>QS World 2023</span></div><div class="ef"><b>29<sup>th</sup></b><span>QS UK 2023</span></div><div class="ef"><b>21<sup>st</sup></b><span>QS Sustainability</span></div><div class="ef"><b>1495</b><span>5th-oldest in the English-speaking world</span></div></div></div>
           </article>
 
@@ -473,34 +482,7 @@
             <div class="card-links"><span class="tlink" style="color:var(--text-3)">Paper in progress</span></div>
           </article>
 
-          <article class="card" data-reveal>
-            <div class="card-top">
-              <div class="card-head"><h3>Medical Chatbot (PIXTRAL)</h3>
-                <div class="org">Mistral AI Hack UK · finalist</div></div>
-              <span class="when">Sep 2024</span>
-            </div>
-            <p>
-              PIXTRAL-12B with RAG on NHS datasets, session context, prompt chaining and safety fallback rules.
-            </p>
-            <div class="tags"><span class="tag">RAG</span><span class="tag">LLM</span><span class="tag">Healthcare</span><span class="tag">Safety</span></div>
-            <div class="card-links">
-              <a class="tlink" href="https://devpost.com/software/pixtralogist" target="_blank" rel="noopener">Devpost
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
-            </div>
-          </article>
 
-          <article class="card" data-reveal>
-            <div class="card-top">
-              <div class="card-head"><h3>Privacy-Centric Skin Classifier</h3>
-                <div class="org">META Hackathon</div></div>
-              <span class="when">Oct 2024</span>
-            </div>
-            <p>
-              Encrypted inference via ZKP and MPC, with IPFS for tamper-proof storage. Certifiable outputs without
-              exposing raw patient data.
-            </p>
-            <div class="tags"><span class="tag">Privacy-Preserving ML</span><span class="tag">ZKP</span><span class="tag">MPC</span><span class="tag">IPFS</span></div>
-          </article>
 
         </div>
       </section>
@@ -508,47 +490,42 @@
       <!-- ---------- Hackathons ---------- -->
       <section class="sec" id="hackathons">
         <div class="sec-head" data-reveal><h2>Hackathons</h2><span class="rule"></span></div>
-        <div class="grid grid-2">
-
-          <article class="card" data-reveal>
-            <div class="card-top">
-              <div class="card-head"><h3>Mistral AI Hack UK — Finalist</h3>
-                <div class="org">London</div></div>
-              <span class="when">Sep 2024</span>
+        <div class="hack-collection">
+          <article class="hack-chapter" data-hack="mistral" aria-labelledby="hack-mistral-title" data-reveal>
+            <div class="hack-overview">
+              <div class="hack-copy">
+                <p class="hack-meta"><span class="hack-number">01</span><span>London</span><span class="hack-date">October 2024</span></p>
+                <h3 id="hack-mistral-title">Mistral AI Hack UK <span class="hack-result">— Finalist</span></h3>
+                <p class="hack-project">Pixtralogist</p>
+                <p class="hack-intro">A medical assistant built with PIXTRAL-12B, NHS retrieval and session memory.</p>
+                <div class="hack-actions"><a class="hack-explore" href="https://devpost.com/software/pixtralogist" target="_blank" rel="noopener" data-hack-toggle aria-haspopup="dialog" aria-controls="hack-project-modal">View project <span aria-hidden="true">↗</span></a><a href="https://devpost.com/software/pixtralogist" target="_blank" rel="noopener">Devpost <span aria-hidden="true">↗</span></a><a href="https://github.com/Kaushik0621/pixtralogist" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a><a href="https://hackukmistral.devpost.com/" target="_blank" rel="noopener">The event <span aria-hidden="true">↗</span></a></div>
+              </div>
             </div>
-            <p>
-              Medical chatbot with PIXTRAL-12B and RAG grounding on NHS datasets. Session memory, safety fallback
-              rules and automated prompt chaining. Finalist among 200+ teams.
-            </p>
-            <div class="tags"><span class="tag">Mistral AI</span><span class="tag">Healthcare</span><span class="tag">RAG</span></div>
           </article>
 
-          <article class="card" data-reveal>
-            <div class="card-top">
-              <div class="card-head"><h3>META Hackathon</h3>
-                <div class="org">Online</div></div>
-              <span class="when">Oct 2024</span>
+          <article class="hack-chapter" data-hack="llama" aria-labelledby="hack-llama-title" data-reveal>
+            <div class="hack-overview">
+              <div class="hack-copy">
+                <p class="hack-meta"><span class="hack-number">02</span><span>London</span><span class="hack-date">November 2024</span></p>
+                <h3 id="hack-llama-title">Meta Llama Impact Hackathon</h3>
+                <p class="hack-project">Llama Care</p>
+                <p class="hack-intro">Chat and voice triage for GP reception, with a clear overview for reviewing cases.</p>
+                <div class="hack-actions"><a class="hack-explore" href="https://github.com/Kaushik0621/Llama_Hackathon" target="_blank" rel="noopener" data-hack-toggle aria-haspopup="dialog" aria-controls="hack-project-modal">View project <span aria-hidden="true">↗</span></a><a href="https://github.com/Kaushik0621/Llama_Hackathon" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a><a href="https://www.youtube.com/watch?v=mbcKFoVQ0EI" target="_blank" rel="noopener">Watch demo <span aria-hidden="true">↗</span></a><a href="https://www.instagram.com/p/DCzRPfWNxDH/?img_index=1" target="_blank" rel="noopener">Instagram <span aria-hidden="true">↗</span></a></div>
+              </div>
             </div>
-            <p>
-              Encrypted inference using ZKP and MPC with IPFS for tamper-proof storage, enabling privacy-preserving
-              skin disease classification without exposing raw data.
-            </p>
-            <div class="tags"><span class="tag">ZKP</span><span class="tag">MPC</span><span class="tag">IPFS</span></div>
           </article>
 
-          <article class="card" data-reveal>
-            <div class="card-top">
-              <div class="card-head"><h3>Brave × Nebius × Cerebral Valley</h3>
-                <div class="org">London</div></div>
-              <span class="when">2022</span>
+          <article class="hack-chapter" data-hack="nillion" aria-labelledby="hack-nillion-title" data-reveal>
+            <div class="hack-overview">
+              <div class="hack-copy">
+                <p class="hack-meta"><span class="hack-number">03</span><span>Privacy &amp; healthcare</span><span class="hack-date">October 2024</span></p>
+                <h3 id="hack-nillion-title">Nillion Crypto Hackathon</h3>
+                <p class="hack-project">House Your Skin</p>
+                <p class="hack-intro">Skin image classification with encrypted inference, exploring healthcare AI and patient privacy.</p>
+                <div class="hack-actions"><a class="hack-explore" href="https://github.com/Kaushik0621/nillion_crypto_hackathon" target="_blank" rel="noopener" data-hack-toggle aria-haspopup="dialog" aria-controls="hack-project-modal">View project <span aria-hidden="true">↗</span></a><a href="https://github.com/Kaushik0621/nillion_crypto_hackathon" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></div>
+              </div>
             </div>
-            <p>
-              Early exploration of RAG-based chat systems using Brave search and open-source LLMs. Built a working
-              demo of multi-step prompt chaining with retrieval grounding.
-            </p>
-            <div class="tags"><span class="tag">Hackathon</span><span class="tag">RAG</span><span class="tag">LLM</span></div>
           </article>
-
         </div>
       </section>
 
@@ -617,23 +594,64 @@
     </main>
   </div>
 
-  <!-- Profile photo, popped into 3D. Reuses .modal/.modal-backdrop from
-       the certificate viewer below (the same fixed-overlay, blurred-
-       backdrop mechanics), but its own simple dialog — just the photo,
-       no rail of facts needed. The photo tilts toward wherever the
-       cursor is while this is open (main.js), on top of the one-time
-       perspective "pop" every entrance gets. -->
-  <div id="avatar-modal" class="modal" role="dialog" aria-modal="true" aria-label="Kaushik Das" aria-hidden="true">
-    <div class="modal-backdrop"></div>
-    <div class="avatar-dialog">
-      <button class="modal-close" type="button" aria-label="Close">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
-      </button>
-      <figure class="avatar-pop">
-        <img src="assets/img/avatar.png" alt="Kaushik Das" />
-      </figure>
+  <dialog id="hack-project-modal" class="hack-modal" aria-labelledby="hack-dialog-title" aria-describedby="hack-dialog-summary">
+    <div class="hack-dialog-header"><p data-hack-event></p><button type="button" class="hack-dialog-close" aria-label="Close project details" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <div class="hack-dialog-layout">
+      <div class="hack-gallery">
+        <figure class="hack-view">
+          <div class="hack-image-stage" aria-busy="false"><img data-hack-main-image alt="" decoding="async" /></div>
+          <figcaption><span data-hack-caption aria-live="polite"></span><a data-hack-full target="_blank" rel="noopener" aria-label="Open original image">↗</a></figcaption>
+        </figure>
+        <div class="hack-gallery-nav"><button type="button" data-hack-prev aria-label="Previous image">←</button><span data-hack-count aria-live="polite"></span><button type="button" data-hack-next aria-label="Next image">→</button></div>
+        <div class="hack-thumbnails" role="group" aria-label="Choose a project image"></div>
+      </div>
+      <div class="hack-dialog-copy">
+        <p class="hack-dialog-kicker" data-hack-recognition></p>
+        <h2 id="hack-dialog-title"></h2>
+        <p class="hack-dialog-project" data-hack-project></p>
+        <p id="hack-dialog-summary"></p>
+        <div class="hack-dialog-context"><h3 data-hack-note-title></h3><p data-hack-note></p></div>
+        <div class="hack-dialog-links" aria-label="Project links"></div>
+        <a class="hack-original" data-hack-source target="_blank" rel="noopener"></a>
+      </div>
     </div>
-  </div>
+  </dialog>
+
+  <!-- A framed portrait and direct connections in a compact personal card. -->
+  <dialog id="avatar-modal" class="profile-modal" aria-labelledby="profile-name">
+    <div class="profile-toolbar"><p>A closer look</p><button class="profile-close" type="button" aria-label="Close personal profile" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <div class="profile-studio-layout">
+      <figure class="profile-portrait-studio">
+        <span class="profile-portrait-index" aria-hidden="true">01 / Portrait</span>
+        <div class="profile-portrait-frame">
+          <div class="profile-portrait-light" aria-hidden="true"></div>
+          <div class="identity-art" data-profile-scene data-portrait-fit="cover" data-portrait-mask="assets/img/profile/portrait-mask.png">
+            <img class="profile-photo-environment" src="assets/img/avatar.png" alt="" aria-hidden="true" loading="lazy" decoding="async" draggable="false" />
+            <img class="identity-photo-fallback" src="assets/img/avatar.png" alt="Kaushik Das" loading="lazy" decoding="async" draggable="false" />
+            <div class="identity-canvas" aria-hidden="true"></div>
+          </div>
+        </div>
+        <figcaption><span>London, UK<small>51.51° N / 0.13° W</small></span><span class="profile-presence"><i aria-hidden="true"></i>Let’s connect</span></figcaption>
+      </figure>
+      <div class="profile-studio-copy">
+        <p class="profile-kicker">Good to meet you.</p>
+        <h2 id="profile-name">Kaushik Das<span aria-hidden="true">.</span></h2>
+        <p class="profile-role">AI Engineer at <span class="status-company"><svg class="status-swoosh" viewBox="0 0 68.67 24.83" preserveAspectRatio="none" aria-hidden="true"><path fill="#ffe600" d="M68.67 12.81V0L0 24.83z"/></svg>EY</span><span class="profile-role-divider" aria-hidden="true">/</span>Based in London</p>
+        <div class="profile-direct" aria-label="Start a conversation"><a class="profile-message" href="https://wa.me/kaushikdas0621" target="_blank" rel="noopener"><span>Message on WhatsApp</span><span aria-hidden="true">↗</span></a><a class="profile-linkedin" href="https://www.linkedin.com/in/kaushikdas-connections" target="_blank" rel="noopener">Connect on LinkedIn <span aria-hidden="true">↗</span></a></div>
+        <section class="profile-connect" aria-label="Scan or share a connection">
+          <div class="profile-qr-paper"><img src="assets/img/profile/linkedin-qr.svg" alt="QR code linking directly to my LinkedIn profile" width="144" height="144" draggable="false" /></div>
+          <div class="profile-connect-copy">
+            <p class="profile-scan-label">Scan to connect</p>
+            <div class="profile-qr-choices" role="group" aria-label="Choose which profile to scan"><button type="button" data-profile-connection="linkedin" data-profile-default data-url="https://www.linkedin.com/in/kaushikdas-connections" data-label="LinkedIn" aria-pressed="true">LinkedIn</button><button type="button" data-profile-connection="whatsapp" data-url="https://wa.me/kaushikdas0621" data-label="WhatsApp" aria-pressed="false">WhatsApp</button></div>
+            <a class="profile-destination" data-profile-url href="https://www.linkedin.com/in/kaushikdas-connections" target="_blank" rel="noopener"><span data-profile-url-text>Open LinkedIn profile</span><span aria-hidden="true">↗</span></a>
+            <div class="profile-share-actions"><button type="button" data-profile-copy>Copy link</button><button type="button" data-profile-share>Share</button><a data-profile-download href="assets/img/profile/linkedin-qr.png" download="Kaushik-Das-LinkedIn-QR.png">Save QR</a></div>
+            <p class="profile-feedback" data-profile-feedback role="status" aria-live="polite"></p>
+          </div>
+        </section>
+        <div class="profile-elsewhere" aria-label="Elsewhere"><a href="https://www.instagram.com/kaushikstagram/" target="_blank" rel="noopener">Instagram ↗</a><a href="https://www.facebook.com/daskaushik420/" target="_blank" rel="noopener">Facebook ↗</a><a href="https://github.com/Kaushik0621" target="_blank" rel="noopener">GitHub ↗</a><a href="https://x.com/Kaushik_AI_X" target="_blank" rel="noopener">X ↗</a><a href="mailto:kaushikdas.career@gmail.com">Email ↗</a></div>
+      </div>
+    </div>
+  </dialog>
 
   <!-- Certificate viewer. The scan is the subject, but on its own it is just a
        picture of a page — the rail beside it says what the document actually
@@ -687,17 +705,117 @@
     </div>
   </div>
 
+  <script type="application/json" id="hackathon-gallery-data">
+{
+  "mistral": {
+    "title": "Pixtralogist",
+    "event": "Mistral AI Hack UK · London, 2024",
+    "source": "https://devpost.com/software/pixtralogist",
+    "images": [
+      {
+        "src": "assets/img/hackathons/pixtralogist-stage.jpg",
+        "alt": "Pixtralogist team presenting on stage at Mistral AI Hack UK",
+        "caption": "On stage with Pixtralogist · London, October 2024",
+        "sourceLabel": "Project on Devpost"
+      },
+      {
+        "src": "assets/img/hackathons/pixtralogist-dashboard.jpg",
+        "alt": "Pixtralogist prototype with radiology, report explanation and other healthcare assistants",
+        "caption": "Pixtralogist · the healthcare assistant prototype, as submitted on Devpost",
+        "sourceLabel": "Project on Devpost"
+      },
+      {
+        "src": "assets/img/hackathons/pixtralogist-radiologist.jpg",
+        "alt": "Pixtralogist radiology prototype showing a CT image and a sample conversation",
+        "caption": "Pixtralogist · a radiology conversation from the hackathon prototype",
+        "sourceLabel": "Project on Devpost"
+      }
+    ],
+    "noteTitle": "A clinical assistant, from idea to stage.",
+    "note": "We brought retrieval, session memory and prompt chaining into one healthcare prototype. The submitted build includes assistants for radiology, report explanation and medical questions.",
+    "labels": [
+      "On stage",
+      "The prototype",
+      "Radiology assistant"
+    ]
+  },
+  "llama": {
+    "title": "Llama Care",
+    "event": "Meta Llama Impact Hackathon · London, 2024",
+    "source": "https://github.com/Kaushik0621/Llama_Hackathon",
+    "images": [
+      {
+        "src": "assets/img/hackathons/meta-event.jpg",
+        "alt": "Kaushik at the Meta Llama Impact Hackathon in London, in front of the event screen",
+        "caption": "At the Meta Llama Impact Hackathon · London, 2024",
+        "source": "https://www.instagram.com/p/DCzRPfWNxDH/?img_index=1",
+        "sourceLabel": "Instagram post"
+      },
+      {
+        "src": "assets/img/hackathons/meta-sponsor-wall.jpg",
+        "alt": "Kaushik at the event sponsor backdrop with Meta, Nebius and Groq logos",
+        "caption": "At the Meta event · photograph from the shared Instagram carousel",
+        "source": "https://www.instagram.com/p/DCzRPfWNxDH/?img_index=1",
+        "sourceLabel": "Instagram post"
+      },
+      {
+        "src": "assets/img/hackathons/llama-care-triage.jpg",
+        "alt": "Llama Care admin prototype with red, amber and green triage categories",
+        "caption": "Llama Care · the prototype’s triage overview",
+        "sourceLabel": "GitHub repository"
+      },
+      {
+        "src": "assets/img/hackathons/llama-care-signup.jpg",
+        "alt": "Llama Care patient sign-up screen with the project’s llama artwork",
+        "caption": "Llama Care · patient sign-up in the working prototype",
+        "sourceLabel": "GitHub repository"
+      }
+    ],
+    "noteTitle": "From a conversation to a clearer next step.",
+    "note": "Llama Care connects a patient-facing chat and voice experience with an admin view of red, amber and green triage priorities. A hackathon prototype for exploring how AI could support GP reception.",
+    "labels": [
+      "At the event",
+      "With the sponsors",
+      "Triage overview",
+      "Patient sign-up"
+    ]
+  },
+  "nillion": {
+    "title": "House Your Skin",
+    "event": "Nillion Crypto Hackathon · 2024",
+    "source": "https://github.com/Kaushik0621/nillion_crypto_hackathon",
+    "images": [
+      {
+        "src": "assets/img/hackathons/house-your-skin-upload.jpg",
+        "alt": "House Your Skin prototype showing encrypted image upload and a diagnostic unlock code",
+        "caption": "House Your Skin · encrypted upload and diagnostic unlock",
+        "sourceLabel": "GitHub repository"
+      },
+      {
+        "src": "assets/img/hackathons/house-your-skin-result.jpg",
+        "alt": "House Your Skin prototype showing its classification result screen",
+        "caption": "House Your Skin · a classification result from the prototype",
+        "sourceLabel": "GitHub repository"
+      }
+    ],
+    "noteTitle": "Useful answers. Private inputs.",
+    "note": "House Your Skin explores encrypted inference with zero-knowledge proofs and multi-party computation, alongside IPFS storage and result attestations. These are the original interface screens from the repository.",
+    "labels": [
+      "Encrypted upload",
+      "Classification result"
+    ]
+  }
+}
+  </script>
   <script src="https://cdn.jsdelivr.net/npm/motion@10.18.0/dist/motion.min.js"></script>
   <script src="assets/js/city-scenes.js"></script>
   <script src="assets/js/journey-scroll.js"></script>
-  <script src="assets/js/main.js"></script>
+  <script src="assets/js/main.js?v=20261018-work-motion"></script>
+  <script src="assets/js/profile.js"></script>
+  <script src="assets/js/hackathons.js"></script>
   <script src="assets/js/chat.js"></script>
 
-  <!-- Three.js for the journey globe, as a plain ES module — no bundler,
-       same "optional, fails silent" contract as Motion One above. -->
-  <script type="importmap">
-    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js" } }
-  </script>
+  <!-- The globe imports its pinned renderer and coastline data locally. -->
   <script type="module" src="assets/js/journey3d.js"></script>
 </body>
 </html>
